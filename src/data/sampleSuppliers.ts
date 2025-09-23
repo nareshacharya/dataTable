@@ -307,3 +307,5 @@ export const sampleSupplierCertifications = [...new Set(sampleSuppliers.flatMap(
 export const sampleSupplierQualityRatings = sampleSuppliers.map(supp => supp.qualityRating);
 export const samplePreferredSuppliers = sampleSuppliers.filter(supp => supp.preferredSupplier);
 export const sampleNonPreferredSuppliers = sampleSuppliers.filter(supp => !supp.preferredSupplier);
+
+

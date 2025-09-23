@@ -1182,3 +1182,5 @@ export const sampleCategories = [...new Set(sampleIngredients.map(ing => ing.hie
 export const sampleOlfactoryFamilies = [...new Set(sampleIngredients.map(ing => ing.sensory.olfactoryFamily))];
 export const sampleApplications = [...new Set(sampleIngredients.flatMap(ing => ing.usage.applications || []))];
 export const sampleSuppliers = [...new Set(sampleIngredients.flatMap(ing => ing.suppliers.map(s => s.supplierName)))];
+
+

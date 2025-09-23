@@ -447,3 +447,5 @@ export const sortColumnsByGroup = (columns: ColumnDef<Ingredient>[], groups: Tab
     return (a.header as string).localeCompare(b.header as string);
   });
 };
+
+

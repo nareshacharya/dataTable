@@ -8,6 +8,7 @@ import {
 } from '@tanstack/react-table';
 import { useLocalStorage } from '../useLocalStorage';
 import { UserPreferences } from '../../models/user';
+import { useFilterState } from '../filters';
 
 interface UseTableStateOptions {
   initialSorting?: SortingState;
@@ -17,6 +18,9 @@ interface UseTableStateOptions {
   pageSize?: number;
   persistState?: boolean;
   stateKey?: string;
+  enableFiltering?: boolean;
+  enableSearch?: boolean;
+  data?: any[];
 }
 
 interface UseTableStateReturn {
@@ -52,9 +56,15 @@ export const useTableState = (options: UseTableStateOptions = {}): UseTableState
     pageSize = 10,
     persistState = true,
     stateKey = 'table-state',
+    enableFiltering = true,
+    enableSearch = true,
+    data = [],
   } = options;
 
   const { getItem, setItem, removeItem } = useLocalStorage();
+  
+  // Get filter state if filtering is enabled
+  const filterState = enableFiltering ? useFilterState(data) : null;
 
   // Initialize state
   const [sorting, setSortingState] = useState<SortingState>(initialSorting);

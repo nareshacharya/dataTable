@@ -53,6 +53,10 @@ export const STORAGE_CONSTANTS = {
     COLUMN_PREFERENCES: 'column-preferences',
     SEARCH_HISTORY: 'search-history',
     FAVORITES: 'favorites',
+    FILTER_STATE: 'filter-state',
+    SEARCH_STATE: 'search-state',
+    SORT_STATE: 'sort-state',
+    FILTER_PRESETS: 'filter-presets',
   },
   LIMITS: {
     MAX_KEY_LENGTH: 100,
@@ -65,6 +69,10 @@ export const STORAGE_CONSTANTS = {
     CONFIG: '1.0.0',
     USER_PREFERENCES: '1.0.0',
     TABLE_STATE: '1.0.0',
+    FILTER_STATE: '1.0.0',
+    SEARCH_STATE: '1.0.0',
+    SORT_STATE: '1.0.0',
+    FILTER_PRESETS: '1.0.0',
   },
 } as const;
 
@@ -82,6 +90,42 @@ export const TABLE_CONSTANTS = {
   CACHE_SIZE: 1000,
   DEBOUNCE_DELAY: 300, // milliseconds
   THROTTLE_DELAY: 100, // milliseconds
+} as const;
+
+// Filter constants
+export const FILTER_CONSTANTS = {
+  TYPES: ['text', 'number', 'date', 'select', 'range', 'multiSelect', 'boolean', 'custom'] as const,
+  DEFAULT_TYPE: 'text' as const,
+  MAX_FILTERS: 10,
+  MAX_FILTER_VALUES: 100,
+  DEBOUNCE_DELAY: 300, // milliseconds
+  THROTTLE_DELAY: 100, // milliseconds
+  PERSISTENCE_KEY: 'filter-state',
+  VERSION: '1.0.0',
+} as const;
+
+// Search constants
+export const SEARCH_CONSTANTS = {
+  TYPES: ['text', 'fuzzy', 'exact', 'regex'] as const,
+  DEFAULT_TYPE: 'text' as const,
+  MIN_QUERY_LENGTH: 2,
+  MAX_QUERY_LENGTH: 100,
+  DEBOUNCE_DELAY: 300, // milliseconds
+  THROTTLE_DELAY: 100, // milliseconds
+  PERSISTENCE_KEY: 'search-state',
+  VERSION: '1.0.0',
+  HIGHLIGHT_CLASS: 'search-highlight',
+} as const;
+
+// Sorting constants
+export const SORTING_CONSTANTS = {
+  TYPES: ['single', 'multi', 'custom'] as const,
+  DEFAULT_TYPE: 'single' as const,
+  MAX_SORTS: 5,
+  DEFAULT_DIRECTION: 'asc' as const,
+  DIRECTIONS: ['asc', 'desc'] as const,
+  PERSISTENCE_KEY: 'sort-state',
+  VERSION: '1.0.0',
 } as const;
 
 // Ingredient constants
@@ -340,6 +384,9 @@ export const CONSTANTS = {
   API_CONSTANTS,
   STORAGE_CONSTANTS,
   TABLE_CONSTANTS,
+  FILTER_CONSTANTS,
+  SEARCH_CONSTANTS,
+  SORTING_CONSTANTS,
   INGREDIENT_CONSTANTS,
   USER_CONSTANTS,
   THEME_CONSTANTS,
@@ -373,6 +420,33 @@ export const DEFAULT_CONFIG = {
     sortDirection: TABLE_CONSTANTS.DEFAULT_SORT_DIRECTION,
     columnWidth: TABLE_CONSTANTS.DEFAULT_COLUMN_WIDTH,
     virtualizationThreshold: TABLE_CONSTANTS.VIRTUALIZATION_THRESHOLD,
+  },
+  filter: {
+    type: FILTER_CONSTANTS.DEFAULT_TYPE,
+    maxFilters: FILTER_CONSTANTS.MAX_FILTERS,
+    maxFilterValues: FILTER_CONSTANTS.MAX_FILTER_VALUES,
+    debounceDelay: FILTER_CONSTANTS.DEBOUNCE_DELAY,
+    throttleDelay: FILTER_CONSTANTS.THROTTLE_DELAY,
+    persistenceKey: FILTER_CONSTANTS.PERSISTENCE_KEY,
+    version: FILTER_CONSTANTS.VERSION,
+  },
+  search: {
+    type: SEARCH_CONSTANTS.DEFAULT_TYPE,
+    minQueryLength: SEARCH_CONSTANTS.MIN_QUERY_LENGTH,
+    maxQueryLength: SEARCH_CONSTANTS.MAX_QUERY_LENGTH,
+    debounceDelay: SEARCH_CONSTANTS.DEBOUNCE_DELAY,
+    throttleDelay: SEARCH_CONSTANTS.THROTTLE_DELAY,
+    persistenceKey: SEARCH_CONSTANTS.PERSISTENCE_KEY,
+    version: SEARCH_CONSTANTS.VERSION,
+    highlightClass: SEARCH_CONSTANTS.HIGHLIGHT_CLASS,
+  },
+  sorting: {
+    type: SORTING_CONSTANTS.DEFAULT_TYPE,
+    maxSorts: SORTING_CONSTANTS.MAX_SORTS,
+    defaultDirection: SORTING_CONSTANTS.DEFAULT_DIRECTION,
+    directions: SORTING_CONSTANTS.DIRECTIONS,
+    persistenceKey: SORTING_CONSTANTS.PERSISTENCE_KEY,
+    version: SORTING_CONSTANTS.VERSION,
   },
   api: {
     baseUrl: API_CONSTANTS.BASE_URL,

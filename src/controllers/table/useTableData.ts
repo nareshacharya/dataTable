@@ -3,12 +3,16 @@ import { Ingredient } from '../../models/ingredient';
 import { ApiResponse, PaginationParams } from '../../models/api';
 import { ingredientService } from '../../services/ingredientService';
 import { getFeaturesConfig } from '../../config/features';
+import { useFilterState } from '../filters';
 
 interface UseTableDataOptions {
   autoLoad?: boolean;
   pageSize?: number;
   cacheEnabled?: boolean;
   refreshInterval?: number;
+  enableAutoRefresh?: boolean;
+  enableFiltering?: boolean;
+  enableSearch?: boolean;
 }
 
 interface UseTableDataReturn {
@@ -35,10 +39,13 @@ export const useTableData = (options: UseTableDataOptions = {}): UseTableDataRet
     pageSize = 10,
     cacheEnabled = true,
     refreshInterval,
+    enableAutoRefresh = true,
+    enableFiltering = true,
+    enableSearch = true,
   } = options;
 
   const featureConfig = getFeaturesConfig();
-
+  
   const [data, setData] = useState<Ingredient[]>([]);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -47,6 +54,9 @@ export const useTableData = (options: UseTableDataOptions = {}): UseTableDataRet
   const [totalPages, setTotalPages] = useState(0);
   const [hasNextPage, setHasNextPage] = useState(false);
   const [hasPreviousPage, setHasPreviousPage] = useState(false);
+
+  // Get filter state if filtering is enabled
+  const filterState = enableFiltering ? useFilterState(data) : null;
 
   // Calculate pagination info
   const calculatePaginationInfo = useCallback((total: number, page: number, size: number) => {
@@ -68,8 +78,8 @@ export const useTableData = (options: UseTableDataOptions = {}): UseTableDataRet
         limit: params?.limit || pageSize,
         sortBy: params?.sortBy,
         sortOrder: params?.sortOrder,
-        search: params?.search,
-        filters: params?.filters,
+        search: params?.search || (enableSearch && filterState?.globalSearch.query) || undefined,
+        filters: params?.filters || (enableFiltering && filterState?.activeFilters) || undefined,
       };
 
       let response: ApiResponse<Ingredient[]>;
@@ -108,7 +118,7 @@ export const useTableData = (options: UseTableDataOptions = {}): UseTableDataRet
     } finally {
       setIsLoading(false);
     }
-  }, [currentPage, pageSize, featureConfig, calculatePaginationInfo]);
+  }, [currentPage, pageSize, featureConfig, calculatePaginationInfo, enableSearch, enableFiltering, filterState]);
 
   // Refresh data function
   const refreshData = useCallback(async () => {
@@ -158,6 +168,13 @@ export const useTableData = (options: UseTableDataOptions = {}): UseTableDataRet
       loadData();
     }
   }, [autoLoad, loadData]);
+
+  // Reload data when filter state changes
+  useEffect(() => {
+    if (enableFiltering && filterState && autoLoad) {
+      loadData();
+    }
+  }, [filterState?.activeFilters, filterState?.globalSearch.query, enableFiltering, autoLoad, loadData]);
 
   // Set up refresh interval if specified
   useEffect(() => {

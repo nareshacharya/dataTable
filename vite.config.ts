@@ -9,9 +9,10 @@ export default defineConfig(({ mode }) => {
   return {
   plugins: [react({
     jsxRuntime: 'automatic',
+    fastRefresh: true,
   })],
   define: {
-    'process.env.NODE_ENV': JSON.stringify(mode),
+    'process.env.NODE_ENV': JSON.stringify(mode === 'production' ? 'production' : 'development'),
     'process.env.REACT_APP_API_URL': JSON.stringify(env.REACT_APP_API_URL || 'http://localhost:3000/api'),
   },
   resolve: {

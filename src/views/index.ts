@@ -73,3 +73,16 @@ export {
 export {
   IngredientTableDemo,
 } from './IngredientTableDemo';
+
+// Filter Components
+export {
+  GlobalSearch,
+  CategoryFilter,
+  StatusFilter,
+  SupplierFilter,
+  StockFilter,
+  ColumnFilter,
+  FilterToolbar,
+  ActiveFilters,
+  FilterPresets,
+} from './filters';

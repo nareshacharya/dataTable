@@ -64,6 +64,10 @@ export const useTable = (options: UseTableOptions = {}): UseTableReturn => {
   } = options;
 
   // Get table state management
+  // Get data and loading states
+  const { data, isLoading, error, totalRows, refreshData } = useTableData();
+
+  // Get table state
   const {
     sorting,
     setSorting,
@@ -82,10 +86,8 @@ export const useTable = (options: UseTableOptions = {}): UseTableReturn => {
     initialColumnVisibility,
     initialRowSelection,
     pageSize,
+    data,
   });
-
-  // Get data and loading states
-  const { data, isLoading, error, totalRows, refreshData } = useTableData();
 
   // Get column definitions
   const { columns } = useColumns();

@@ -176,6 +176,60 @@ export {
   sortColumnsByGroup,
 } from './columnUtils';
 
+// Filter utilities
+export {
+  createTextFilter,
+  createNumberFilter,
+  createDateFilter,
+  createSelectFilter,
+  createRangeFilter,
+  createMultiSelectFilter,
+  createBooleanFilter,
+  createCustomFilter,
+  validateFilter,
+  validateFilters,
+  applyFilters,
+  clearFilters,
+  getActiveFilters,
+  getFilterCount,
+  createFilterState,
+  updateFilterState,
+  resetFilterState,
+  persistFilterState,
+  restoreFilterState,
+} from './filterUtils';
+
+// Search utilities
+export {
+  createSearchIndex,
+  searchData,
+  highlightSearchResults,
+  getSearchSuggestions,
+  validateSearchQuery,
+  createSearchState,
+  updateSearchState,
+  resetSearchState,
+  persistSearchState,
+  restoreSearchState,
+} from './searchUtils';
+
+// Sorting utilities
+export {
+  createSortFunction,
+  createMultiSortFunction,
+  createCustomSortFunction,
+  validateSortConfig,
+  validateSortConfigs,
+  applySorting,
+  clearSorting,
+  getSortState,
+  createSortState,
+  updateSortState,
+  resetSortState,
+  persistSortState,
+  restoreSortState,
+} from './sortingUtils';
+
 // Utility factory functions
 export const createUtilityFactory = () => {
   return {
@@ -235,6 +289,49 @@ export const createUtilityFactory = () => {
     // API utilities factory
     createApiUtils: (config: any = {}) => {
       return createApiUtils(config);
+    },
+    
+    // Filter utilities factory
+    createFilterUtils: (type: 'text' | 'number' | 'date' | 'select' | 'range' | 'multiSelect' | 'boolean' | 'custom', options: any = {}) => {
+      switch (type) {
+        case 'text':
+          return createTextFilter(options);
+        case 'number':
+          return createNumberFilter(options);
+        case 'date':
+          return createDateFilter(options);
+        case 'select':
+          return createSelectFilter(options);
+        case 'range':
+          return createRangeFilter(options);
+        case 'multiSelect':
+          return createMultiSelectFilter(options);
+        case 'boolean':
+          return createBooleanFilter(options);
+        case 'custom':
+          return createCustomFilter(options);
+        default:
+          return createTextFilter(options);
+      }
+    },
+    
+    // Search utilities factory
+    createSearchUtils: (options: any = {}) => {
+      return createSearchIndex(options);
+    },
+    
+    // Sorting utilities factory
+    createSortingUtils: (type: 'single' | 'multi' | 'custom', options: any = {}) => {
+      switch (type) {
+        case 'single':
+          return createSortFunction(options);
+        case 'multi':
+          return createMultiSortFunction(options);
+        case 'custom':
+          return createCustomSortFunction(options);
+        default:
+          return createSortFunction(options);
+      }
     },
   };
 };
@@ -454,6 +551,10 @@ export const UTILITY_CONSTANTS = {
     URL_LENGTH: 2048,
     TEXT_MAX_LENGTH: 10000,
     FILE_MAX_SIZE: 10 * 1024 * 1024, // 10MB
+    SEARCH_MIN_LENGTH: 2,
+    SEARCH_MAX_LENGTH: 100,
+    FILTER_MAX_COUNT: 10,
+    SORT_MAX_COUNT: 5,
   },
 };
 
@@ -474,6 +575,27 @@ export const utilityValidation = {
     if (config.validator) {
       if (config.validator.type && !['email', 'password', 'phone', 'url', 'number', 'text', 'date'].includes(config.validator.type)) {
         errors.push('Invalid validator type');
+      }
+    }
+    
+    // Validate filter config
+    if (config.filter) {
+      if (config.filter.type && !['text', 'number', 'date', 'select', 'range', 'multiSelect', 'boolean', 'custom'].includes(config.filter.type)) {
+        errors.push('Invalid filter type');
+      }
+    }
+    
+    // Validate search config
+    if (config.search) {
+      if (config.search.type && !['text', 'fuzzy', 'exact', 'regex'].includes(config.search.type)) {
+        errors.push('Invalid search type');
+      }
+    }
+    
+    // Validate sorting config
+    if (config.sorting) {
+      if (config.sorting.type && !['single', 'multi', 'custom'].includes(config.sorting.type)) {
+        errors.push('Invalid sorting type');
       }
     }
     
@@ -502,6 +624,12 @@ export const utilityValidation = {
         return UTILITY_CONSTANTS.PATTERNS.ALPHA.test(input);
       case 'numeric':
         return UTILITY_CONSTANTS.PATTERNS.NUMERIC.test(input);
+      case 'search':
+        return input.length >= UTILITY_CONSTANTS.LIMITS.SEARCH_MIN_LENGTH && input.length <= UTILITY_CONSTANTS.LIMITS.SEARCH_MAX_LENGTH;
+      case 'filter':
+        return input.length <= UTILITY_CONSTANTS.LIMITS.FILTER_MAX_COUNT;
+      case 'sort':
+        return input.length <= UTILITY_CONSTANTS.LIMITS.SORT_MAX_COUNT;
       default:
         return true;
     }

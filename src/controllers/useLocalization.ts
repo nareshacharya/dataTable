@@ -296,3 +296,5 @@ export const createLocalizationHook = (options?: UseLocalizationOptions) => {
 
 // Export default hook
 export default useLocalization;
+
+

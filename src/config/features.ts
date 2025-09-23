@@ -42,6 +42,14 @@ export interface TableFeatures {
   
   // Column display
   showExtendedColumns: boolean;
+  
+  // New filtering and search features
+  globalSearch: FeatureConfig;
+  multiFilter: FeatureConfig;
+  columnFilters: FeatureConfig;
+  filterPresets: FeatureConfig;
+  activeFilters: FeatureConfig;
+  filterStatePersistence: FeatureConfig;
 }
 
 export interface IngredientFeatures {
@@ -135,7 +143,13 @@ export const defaultFeaturesConfig: FeaturesConfig = {
     virtualization: { enabled: false },
     lazyLoading: { enabled: false },
     caching: { enabled: true },
-    showExtendedColumns: false
+    showExtendedColumns: false,
+    globalSearch: { enabled: true },
+    multiFilter: { enabled: true },
+    columnFilters: { enabled: true },
+    filterPresets: { enabled: true },
+    activeFilters: { enabled: true },
+    filterStatePersistence: { enabled: true }
   },
   ingredient: {
     ingredientCreation: { enabled: true },
@@ -201,7 +215,13 @@ export const developmentFeaturesConfig: FeaturesConfig = {
     virtualization: { enabled: true },
     lazyLoading: { enabled: true },
     caching: { enabled: true },
-    showExtendedColumns: true
+    showExtendedColumns: true,
+    globalSearch: { enabled: true },
+    multiFilter: { enabled: true },
+    columnFilters: { enabled: true },
+    filterPresets: { enabled: true },
+    activeFilters: { enabled: true },
+    filterStatePersistence: { enabled: true }
   },
   ingredient: {
     ingredientCreation: { enabled: true },
@@ -267,7 +287,13 @@ export const productionFeaturesConfig: FeaturesConfig = {
     virtualization: { enabled: true },
     lazyLoading: { enabled: true },
     caching: { enabled: true },
-    showExtendedColumns: false
+    showExtendedColumns: false,
+    globalSearch: { enabled: true },
+    multiFilter: { enabled: true },
+    columnFilters: { enabled: true },
+    filterPresets: { enabled: false },
+    activeFilters: { enabled: true },
+    filterStatePersistence: { enabled: true }
   },
   ingredient: {
     ingredientCreation: { enabled: true },

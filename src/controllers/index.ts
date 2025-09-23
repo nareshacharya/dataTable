@@ -8,6 +8,19 @@
 
 import type { StorageOptions } from './useLocalStorage';
 
+// Filter controller imports
+import {
+  useGlobalSearch,
+  useMultiFilter,
+  useColumnFilters,
+  useSorting,
+  useFilterState,
+  type SearchConfig,
+  type SearchResult,
+  type SearchHistoryItem,
+  type GlobalSearchState,
+} from './filters';
+
 // Theme controller exports
 export {
   type ThemeContextType,
@@ -70,6 +83,40 @@ export {
   type UseTableStateOptions,
   type UseTableStateReturn,
 } from './table';
+
+// Filter controller exports
+export {
+  useGlobalSearch,
+  useMultiFilter,
+  useColumnFilters,
+  useSorting,
+  useFilterState,
+  type SearchConfig,
+  type SearchResult,
+  type SearchHistoryItem,
+  type GlobalSearchState,
+  type FilterType,
+  type FilterOperator,
+  type FilterDefinition,
+  type FilterGroup,
+  type MultiFilterState,
+  type FilterPreset,
+  type FilterResult,
+  type ColumnFilterType,
+  type ColumnFilterConfig,
+  type ColumnFilterState,
+  type ColumnFilterResult,
+  type SortDirection,
+  type SortType,
+  type CustomSortFunction,
+  type SortConfig,
+  type MultiSortState,
+  type SortingControllerState,
+  type FilterStateType,
+  type FilterStateSnapshot,
+  type FilterStateManagerOptions,
+  type CombinedFilterState,
+} from './filters';
 
 // Controller factory functions
 export const createControllerFactory = () => {

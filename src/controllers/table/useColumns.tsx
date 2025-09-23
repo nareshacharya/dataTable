@@ -5,6 +5,7 @@ import { TableColumn, TableColumnType, TableColumnGroup } from '../../models/tab
 import { formatCurrency, formatDate, formatNumber, formatPercentage } from '../../utils/formatters';
 import { getFeaturesConfig } from '../../config/features';
 import { getLocalizedText } from '../../localization';
+import { useColumnFilters } from '../filters';
 
 interface UseColumnsOptions {
   includeAllColumns?: boolean;
@@ -13,6 +14,8 @@ interface UseColumnsOptions {
   enableColumnOrdering?: boolean;
   enableColumnResizing?: boolean;
   enableColumnVisibility?: boolean;
+  enableFiltering?: boolean;
+  enableSearch?: boolean;
 }
 
 interface UseColumnsReturn {
@@ -22,6 +25,7 @@ interface UseColumnsReturn {
   columnGroups: TableColumnGroup[];
   toggleColumnVisibility: (columnId: string) => void;
   resetColumnVisibility: () => void;
+  columnFilters: any;
 }
 
 export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn => {
@@ -32,9 +36,14 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
     enableColumnOrdering = true,
     enableColumnResizing = true,
     enableColumnVisibility = true,
+    enableFiltering = true,
+    enableSearch = true,
   } = options;
 
   const featureConfig = getFeaturesConfig();
+  
+  // Get column filters if filtering is enabled
+  const columnFilters = enableFiltering ? useColumnFilters() : null;
 
   // Define default column groups
   const defaultColumnGroups: TableColumnGroup[] = [
@@ -84,6 +93,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
         type: TableColumnType.TEXT,
         group: 'basic',
         description: getLocalizedText('table.columns.idDescription'),
+        filterable: enableFiltering,
+        searchable: enableSearch,
       },
     },
     {
@@ -98,6 +109,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
         type: TableColumnType.TEXT,
         group: 'basic',
         description: getLocalizedText('table.columns.nameDescription'),
+        filterable: enableFiltering,
+        searchable: enableSearch,
       },
     },
     {
@@ -115,6 +128,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
         type: TableColumnType.TEXT,
         group: 'basic',
         description: getLocalizedText('table.columns.categoryDescription'),
+        filterable: enableFiltering,
+        searchable: enableSearch,
       },
     },
     {
@@ -132,6 +147,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
         type: TableColumnType.CURRENCY,
         group: 'basic',
         description: getLocalizedText('table.columns.priceDescription'),
+        filterable: enableFiltering,
+        searchable: enableSearch,
       },
     },
     {
@@ -145,6 +162,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
         type: TableColumnType.TEXT,
         group: 'basic',
         description: getLocalizedText('table.columns.unitDescription'),
+        filterable: enableFiltering,
+        searchable: enableSearch,
       },
     },
   ];
@@ -170,6 +189,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.NUMBER,
           group: 'nutritional',
           description: getLocalizedText('table.columns.caloriesDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
       {
@@ -185,6 +206,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.NUMBER,
           group: 'nutritional',
           description: getLocalizedText('table.columns.proteinDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
       {
@@ -200,6 +223,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.NUMBER,
           group: 'nutritional',
           description: getLocalizedText('table.columns.carbsDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
       {
@@ -215,6 +240,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.NUMBER,
           group: 'nutritional',
           description: getLocalizedText('table.columns.fatDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
       // Supplier Information
@@ -229,6 +256,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.TEXT,
           group: 'supplier',
           description: getLocalizedText('table.columns.supplierDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
       {
@@ -246,6 +275,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.EMAIL,
           group: 'supplier',
           description: getLocalizedText('table.columns.supplierContactDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
       // Quality Information
@@ -268,6 +299,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.NUMBER,
           group: 'quality',
           description: getLocalizedText('table.columns.qualityScoreDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
       {
@@ -283,6 +316,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.PERCENTAGE,
           group: 'quality',
           description: getLocalizedText('table.columns.purityDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
       // Technical Information
@@ -299,6 +334,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.NUMBER,
           group: 'technical',
           description: getLocalizedText('table.columns.shelfLifeDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
       {
@@ -314,6 +351,8 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.NUMBER,
           group: 'technical',
           description: getLocalizedText('table.columns.storageTempDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
       {
@@ -331,10 +370,12 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: TableColumnType.DATE,
           group: 'technical',
           description: getLocalizedText('table.columns.lastUpdatedDescription'),
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       },
     ];
-  }, [includeAllColumns, featureConfig.table.showExtendedColumns]);
+  }, [includeAllColumns, featureConfig.table.showExtendedColumns, enableFiltering, enableSearch]);
 
   // Combine all columns
   const allColumns = useMemo(() => {
@@ -368,13 +409,15 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
           type: col.type,
           group: col.group || 'custom',
           description: col.description,
+          filterable: enableFiltering,
+          searchable: enableSearch,
         },
       }));
       combined.push(...customColDefs);
     }
 
     return combined;
-  }, [coreColumns, extendedColumns, customColumns]);
+  }, [coreColumns, extendedColumns, customColumns, enableFiltering, enableSearch]);
 
   const visibleColumns = useMemo(() => {
     return allColumns.filter(col => col.meta?.group !== 'hidden');
@@ -389,13 +432,19 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
   }, [defaultColumnGroups, columnGroups]);
 
   const toggleColumnVisibility = (columnId: string) => {
-    // This would be implemented with state management
-    console.log('Toggle column visibility:', columnId);
+    if (columnFilters) {
+      columnFilters.toggleColumnVisibility(columnId);
+    } else {
+      console.log('Toggle column visibility:', columnId);
+    }
   };
 
   const resetColumnVisibility = () => {
-    // This would reset all columns to their default visibility
-    console.log('Reset column visibility');
+    if (columnFilters) {
+      columnFilters.resetColumnVisibility();
+    } else {
+      console.log('Reset column visibility');
+    }
   };
 
   return {
@@ -405,5 +454,6 @@ export const useColumns = (options: UseColumnsOptions = {}): UseColumnsReturn =>
     columnGroups: finalColumnGroups,
     toggleColumnVisibility,
     resetColumnVisibility,
+    columnFilters,
   };
 };
